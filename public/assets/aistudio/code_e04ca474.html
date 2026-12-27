@@ -1,0 +1,985 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KharchaPK — Family Medical &amp; Sehat Card</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C59B27',
+        'success': '#046A38',
+        'warning': '#B38B14',
+        'light-primary': '#004F28',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#046A38',
+        'light-on-primary-container': '#90E7A8',
+        'light-secondary': '#46664D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E9CA',
+        'light-on-secondary-container': '#4A6A51',
+        'light-tertiary': '#574100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#745800',
+        'light-on-tertiary-container': '#FECF58',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF3',
+        'light-on-background': '#181D18',
+        'light-surface': '#F6FBF3',
+        'light-surface-dim': '#D7DBD4',
+        'light-surface-bright': '#F6FBF3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5ED',
+        'light-surface-container': '#EBEFE8',
+        'light-surface-container-high': '#E5E9E2',
+        'light-surface-container-highest': '#DFE4DC',
+        'light-on-surface': '#181D18',
+        'light-surface-variant': '#DAE5D9',
+        'light-on-surface-variant': '#3F4940',
+        'light-outline': '#6F7A6F',
+        'light-outline-variant': '#BEC9BE',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EEF2EB',
+        'light-inverse-primary': '#83D99B',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#83D99B',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#046A38',
+        'dark-on-primary-container': '#90E7A8',
+        'dark-secondary': '#ACCFB2',
+        'dark-on-secondary': '#183622',
+        'dark-secondary-container': '#315039',
+        'dark-on-secondary-container': '#9EC1A4',
+        'dark-tertiary': '#EEC14B',
+        'dark-on-tertiary': '#3E2E00',
+        'dark-tertiary-container': '#745800',
+        'dark-on-tertiary-container': '#FECF58',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101510',
+        'dark-on-background': '#DFE4DC',
+        'dark-surface': '#101510',
+        'dark-surface-dim': '#101510',
+        'dark-surface-bright': '#353A35',
+        'dark-surface-container-lowest': '#0B0F0B',
+        'dark-surface-container-low': '#181D18',
+        'dark-surface-container': '#1C211C',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313631',
+        'dark-on-surface': '#DFE4DC',
+        'dark-surface-variant': '#3F4940',
+        'dark-on-surface-variant': '#BEC9BE',
+        'dark-outline': '#899489',
+        'dark-outline-variant': '#3F4940',
+        'dark-inverse-surface': '#DFE4DC',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#0A6D3A',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Reddit Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reddit+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar (Shared Destination Shell) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">KharchaPK</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sindh · 13 Rajab 1448</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button id="scope-toggle-btn" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">family_restroom</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm" id="scope-label">Household</span>
+        </button>
+
+        <button id="lang-toggle-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" aria-label="Switch language between English and Urdu" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">EN / اردو</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Medical Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 1. Hero Card: Family Health & Sehat Card Coverage -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="health-title">Out-of-Pocket Medical</span>
+            <h1 class="font-headline text-display-lg-mobile text-light-on-surface tabular-nums" dir="ltr" data-design-text-token="display-lg-mobile">PKR 18,400</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Gross PKR 34,400 · Dec 2026
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">health_and_safety</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Sehat Active</span>
+          </span>
+        </header>
+
+        <!-- Sehat Card & Insurance Split -->
+        <div class="grid grid-cols-2 gap-gutter-sm p-gutter-md rounded-md bg-light-surface-container-low">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sehat / EFU Covered</span>
+            <span class="font-title text-title-md text-light-primary tabular-nums" dir="ltr" data-design-text-token="title-md">PKR 16,000</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Active Episodes</span>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">3 Open</span>
+          </div>
+        </div>
+
+        <!-- Export CSV & PDF Report Actions -->
+        <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm" data-i18n="export-label">Medical Report</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" data-export="CSV" class="export-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">table_view</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">CSV</span>
+            </button>
+            <button type="button" data-export="PDF" class="export-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">picture_as_pdf</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="export-status" class="p-gutter-sm rounded-md bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" hidden></div>
+      </article>
+
+      <!-- 1b. Salary vs. Medical Expenses Graph -->
+      <section aria-label="Salary vs Medical Expenses" class="w-full rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm" data-i18n="salary-vs-med">Salary vs. Medical</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              Medical is <span id="med-salary-pct" class="font-title text-light-primary" dir="ltr">7.7%</span> of monthly salary
+            </p>
+          </div>
+          <button id="edit-salary-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors shrink-0">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">edit</span>
+            <span id="salary-chip-label" class="font-label text-label-sm tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="label-sm">PKR 240,000</span>
+          </button>
+        </header>
+
+        <!-- Inline Editable Salary Input -->
+        <div id="salary-edit-row" class="p-gutter-sm rounded-md bg-light-surface-container-low flex items-center justify-between gap-gutter-sm" hidden>
+          <label class="flex items-center gap-gutter-xs flex-1 min-w-0">
+            <span class="font-label text-label-sm text-light-on-surface-variant shrink-0">Salary (PKR)</span>
+            <input id="salary-input" type="number" value="240000" min="1000" step="1000" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-body-md px-gutter-sm py-gutter-xs tabular-nums" dir="ltr">
+          </label>
+          <button id="save-salary-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">Update</button>
+        </div>
+
+        <!-- Horizontal Comparison Bars (Current Month) -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-label-sm font-label">
+              <span class="text-light-on-surface-variant">Monthly Salary</span>
+              <span id="bar-salary-val" class="text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr">PKR 240,000</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full w-full rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-label-sm font-label">
+              <span class="text-light-on-surface-variant">Out-of-Pocket Medical</span>
+              <span id="bar-med-val" class="text-light-tertiary tabular-nums whitespace-nowrap" dir="ltr">PKR 18,400</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div id="bar-med-fill" class="h-full rounded-full bg-light-tertiary" style="width: 7.7%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Month Salary vs Medical Mini Column Graph -->
+        <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">6-Month Medical vs. Salary</span>
+            <div class="flex items-center gap-gutter-md font-label text-label-sm">
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary inline-block"></span>Salary</span>
+              <span class="inline-flex items-center gap-1 text-light-on-surface-variant"><span class="w-2.5 h-2.5 rounded-sm bg-light-tertiary inline-block"></span>Medical</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-6 gap-gutter-xs items-end h-24 pt-gutter-xs">
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-0.5 h-16">
+                <div class="w-2.5 rounded-t-sm bg-light-primary" style="height: 100%;" title="Salary PKR 240k"></div>
+                <div class="w-2.5 rounded-t-sm bg-light-tertiary" style="height: 12%;" title="Medical PKR 9.5k"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Jul</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-0.5 h-16">
+                <div class="w-2.5 rounded-t-sm bg-light-primary" style="height: 100%;"></div>
+                <div class="w-2.5 rounded-t-sm bg-light-tertiary" style="height: 18%;"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Aug</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-0.5 h-16">
+                <div class="w-2.5 rounded-t-sm bg-light-primary" style="height: 100%;"></div>
+                <div class="w-2.5 rounded-t-sm bg-light-tertiary" style="height: 10%;"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Sep</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-0.5 h-16">
+                <div class="w-2.5 rounded-t-sm bg-light-primary" style="height: 100%;"></div>
+                <div class="w-2.5 rounded-t-sm bg-light-tertiary" style="height: 28%;"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Oct</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-0.5 h-16">
+                <div class="w-2.5 rounded-t-sm bg-light-primary" style="height: 100%;"></div>
+                <div class="w-2.5 rounded-t-sm bg-light-tertiary" style="height: 14%;"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant">Nov</span>
+            </div>
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <div class="w-full flex items-end justify-center gap-0.5 h-16">
+                <div class="w-2.5 rounded-t-sm bg-light-primary" style="height: 100%;"></div>
+                <div id="dec-med-col" class="w-2.5 rounded-t-sm bg-light-tertiary" style="height: 16%;"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-primary">Dec</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Family Setup & Member Filter (Define Number of Kids & Edit Names) -->
+      <section aria-label="Family Members" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm" data-i18n="family-title">Family Members</h2>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <!-- Kids Count Stepper -->
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kids:</span>
+              <button id="kids-dec" type="button" aria-label="Decrease number of kids" class="w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface inline-flex items-center justify-center font-label text-label-sm">-</button>
+              <span id="kids-count" class="font-title text-label-lg text-light-primary tabular-nums px-gutter-xs" data-design-text-token="label-lg">2</span>
+              <button id="kids-inc" type="button" aria-label="Increase number of kids" class="w-6 h-6 rounded-full bg-light-surface-container text-light-on-surface inline-flex items-center justify-center font-label text-label-sm">+</button>
+            </div>
+            <!-- Edit Kids Names Toggle -->
+            <button id="toggle-edit-kids-btn" type="button" aria-label="Edit kids names" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              <span data-i18n="edit-names">Names</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Editable Kids Names Card -->
+        <div id="edit-kids-panel" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" hidden>
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md" data-i18n="edit-kids-title">Edit Kids&#39; Names</span>
+            <button id="close-edit-kids-btn" type="button" aria-label="Close kids name editor" class="text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div id="kids-name-inputs" class="grid grid-cols-2 gap-gutter-sm"></div>
+          <div class="flex justify-end">
+            <button id="save-kids-names-btn" type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Names</button>
+          </div>
+        </div>
+
+        <!-- Member Filter Pills -->
+        <div id="member-pills" class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Filter by family member">
+          <button type="button" role="tab" data-member="all" aria-selected="true" class="member-pill px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap">All</button>
+          <button type="button" role="tab" data-member="self" aria-selected="false" class="member-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap">Self</button>
+          <button type="button" role="tab" data-member="wife" aria-selected="false" class="member-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap">Wife</button>
+          <button type="button" role="tab" data-member="kid1" aria-selected="false" class="member-pill kid-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap">Ali (Kid 1)</button>
+          <button type="button" role="tab" data-member="kid2" aria-selected="false" class="member-pill kid-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap">Sara (Kid 2)</button>
+        </div>
+      </section>
+
+      <!-- 3. Sickness / Illness Episodes -->
+      <section aria-label="Illness Episodes" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm" data-i18n="episodes-title">Illness Episodes</h2>
+          <button id="add-episode-btn" type="button" class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">+ Episode</button>
+        </div>
+
+        <!-- Inline Add / Edit Episode Form -->
+        <div id="episode-form" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" hidden>
+          <div class="flex items-center justify-between">
+            <span id="ep-form-heading" class="font-title text-title-md text-light-on-surface">New Illness Episode</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Illness / Title</span>
+              <input id="ep-title-input" type="text" placeholder="e.g., Seasonal Flu" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-xs">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Member</span>
+              <select id="ep-member-select" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-xs">
+                <option value="self">Self</option>
+                <option value="wife">Wife</option>
+                <option value="kid1">Ali (Kid 1)</option>
+                <option value="kid2">Sara (Kid 2)</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs col-span-3 sm:col-span-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Event Date</span>
+              <input id="ep-date-input" type="date" value="2026-12-23" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md px-gutter-sm py-gutter-xs tabular-nums" dir="ltr">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Out-of-Pocket</span>
+              <input id="ep-amount-input" type="number" value="2500" min="0" step="100" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md px-gutter-sm py-gutter-xs tabular-nums" dir="ltr">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Sehat Covered</span>
+              <input id="ep-covered-input" type="number" value="0" min="0" step="100" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md px-gutter-sm py-gutter-xs tabular-nums" dir="ltr">
+            </label>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button id="cancel-ep-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+            <button id="save-ep-btn" type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Episode</button>
+          </div>
+        </div>
+
+        <div id="episodes-list" class="grid grid-cols-1 gap-gutter-sm">
+          <article class="med-item episode-card w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs" data-owner="kid1" data-ep-date="2026-12-18" data-ep-amt="4400" data-ep-cov="3000" data-ep-title="Viral Fever">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="ep-title-text font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Viral Fever · <span class="kid-name-ref" data-kid-idx="0">Ali (Kid 1)</span></span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="ep-amt-text font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">PKR 4,400</span>
+                <button type="button" aria-label="Edit Viral Fever episode" class="edit-ep-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="ep-meta-text font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                3 visits · Sehat Card covered PKR 3,000
+              </p>
+              <span class="ep-date-text font-label text-label-sm text-light-primary tabular-nums whitespace-nowrap shrink-0" dir="ltr" data-design-text-token="label-sm">18 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="med-item episode-card w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs" data-owner="wife" data-ep-date="2026-12-12" data-ep-amt="8200" data-ep-cov="9500" data-ep-title="Routine Care">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="ep-title-text font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Routine Care · Wife</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="ep-amt-text font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">PKR 8,200</span>
+                <button type="button" aria-label="Edit Routine Care episode" class="edit-ep-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="ep-meta-text font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                2 visits · EFU Insurance covered PKR 9,500
+              </p>
+              <span class="ep-date-text font-label text-label-sm text-light-primary tabular-nums whitespace-nowrap shrink-0" dir="ltr" data-design-text-token="label-sm">12 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="med-item episode-card w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs" data-owner="self" data-ep-date="2026-12-05" data-ep-amt="5800" data-ep-cov="0" data-ep-title="Dental Checkup">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <span class="ep-title-text font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dental Checkup · Self</span>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <span class="ep-amt-text font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">PKR 5,800</span>
+                <button type="button" aria-label="Edit Dental Checkup episode" class="edit-ep-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+                </button>
+              </div>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="ep-meta-text font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+                1 visit · Out-of-pocket (Meezan Bank)
+              </p>
+              <span class="ep-date-text font-label text-label-sm text-light-primary tabular-nums whitespace-nowrap shrink-0" dir="ltr" data-design-text-token="label-sm">05 Dec 2026</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Recent Medical Expenses -->
+      <section aria-label="Recent Medical Bills" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm" data-i18n="bills-title">Medical Bills</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tap edit to update</span>
+        </div>
+
+        <!-- Inline Bill Editor -->
+        <div id="bill-editor" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm" hidden>
+          <span class="font-title text-title-md text-light-on-surface">Edit Medical Bill</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs col-span-3">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Description</span>
+              <input id="bill-title-input" type="text" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-xs">
+            </label>
+            <label class="flex flex-col gap-gutter-xs col-span-2">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Bill Date</span>
+              <input id="bill-date-input" type="date" value="2026-12-18" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md px-gutter-sm py-gutter-xs tabular-nums" dir="ltr">
+            </label>
+            <label class="flex flex-col gap-gutter-xs col-span-1">
+              <span class="font-label text-label-sm text-light-on-surface-variant">PKR</span>
+              <input id="bill-amount-input" type="number" min="0" step="50" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-mono text-body-md px-gutter-sm py-gutter-xs tabular-nums" dir="ltr">
+            </label>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm">
+            <button id="cancel-bill-btn" type="button" class="px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant font-label text-label-sm">Cancel</button>
+            <button id="save-bill-btn" type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Save Bill</button>
+          </div>
+        </div>
+
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="w-full divide-y divide-light-outline-variant rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <li class="med-item px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm" data-owner="kid1" data-bill-date="2026-12-18">
+            <div class="flex flex-col min-w-0">
+              <span class="bill-title font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Chughtai Lab (<span class="kid-name-ref" data-kid-idx="0">Ali</span>)</span>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Lab Tests · Sehat Card · <span class="bill-date-text text-light-primary whitespace-nowrap">18 Dec 2026</span></span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="bill-amount font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">-PKR 1,200</span>
+              <button type="button" aria-label="Edit Chughtai Lab bill" class="edit-bill-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="med-item px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm" data-owner="kid1" data-bill-date="2026-12-17">
+            <div class="flex flex-col min-w-0">
+              <span class="bill-title font-title text-title-md text-light-on-surface" data-design-text-token="title-md">D. Watson Pharmacy</span>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Medicines · <span class="kid-name-ref" data-kid-idx="0">Ali (Kid 1)</span> · <span class="bill-date-text text-light-primary whitespace-nowrap">17 Dec 2026</span></span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="bill-amount font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">-PKR 1,850</span>
+              <button type="button" aria-label="Edit D. Watson bill" class="edit-bill-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="med-item px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm" data-owner="wife" data-bill-date="2026-12-12">
+            <div class="flex flex-col min-w-0">
+              <span class="bill-title font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Aga Khan Consultation</span>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Doctor Fee · Wife · <span class="bill-date-text text-light-primary whitespace-nowrap">12 Dec 2026</span></span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="bill-amount font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">-PKR 4,500</span>
+              <button type="button" aria-label="Edit Aga Khan bill" class="edit-bill-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              </button>
+            </div>
+          </li>
+
+          <li class="med-item px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm" data-owner="self" data-bill-date="2026-12-05">
+            <div class="flex flex-col min-w-0">
+              <span class="bill-title font-title text-title-md text-light-on-surface" data-design-text-token="title-md">IDC Diagnostics</span>
+              <span class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Lab Tests · Self · <span class="bill-date-text text-light-primary whitespace-nowrap">05 Dec 2026</span></span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="bill-amount font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">-PKR 2,800</span>
+              <button type="button" aria-label="Edit IDC Diagnostics bill" class="edit-bill-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Material Design 3 — Medical Active) -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 z-20">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="#calendar" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Calendar</span>
+      </a>
+      <a href="#committee" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">BC Pool</span>
+      </a>
+      <a href="#zakat" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volunteer_activism</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Medical</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="px-gutter-md py-gutter-xs rounded-full inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        </span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    // Salary vs. Medical Graph & Editable Salary
+    let monthlySalary = 240000;
+    let outOfPocketMed = 18400;
+
+    const salaryChipLabel = document.getElementById('salary-chip-label');
+    const barSalaryVal = document.getElementById('bar-salary-val');
+    const barMedVal = document.getElementById('bar-med-val');
+    const barMedFill = document.getElementById('bar-med-fill');
+    const medSalaryPct = document.getElementById('med-salary-pct');
+    const decMedCol = document.getElementById('dec-med-col');
+    const salaryEditRow = document.getElementById('salary-edit-row');
+    const salaryInput = document.getElementById('salary-input');
+
+    function updateSalaryMedGraph() {
+      const pct = monthlySalary > 0 ? ((outOfPocketMed / monthlySalary) * 100) : 0;
+      const pctClamped = Math.min(100, Math.max(2, pct));
+      const colHeight = Math.min(100, Math.max(6, pct * 2));
+      salaryChipLabel.textContent = 'PKR ' + monthlySalary.toLocaleString('en-PK');
+      barSalaryVal.textContent = 'PKR ' + monthlySalary.toLocaleString('en-PK');
+      barMedVal.textContent = 'PKR ' + outOfPocketMed.toLocaleString('en-PK');
+      medSalaryPct.textContent = pct.toFixed(1) + '%';
+      barMedFill.style.width = pctClamped.toFixed(1) + '%';
+      decMedCol.style.height = colHeight.toFixed(0) + '%';
+    }
+
+    document.getElementById('edit-salary-btn').addEventListener('click', () => {
+      salaryEditRow.toggleAttribute('hidden');
+      if (!salaryEditRow.hasAttribute('hidden')) salaryInput.focus();
+    });
+
+    document.getElementById('save-salary-btn').addEventListener('click', () => {
+      const val = Number(salaryInput.value);
+      if (val > 0) {
+        monthlySalary = val;
+        updateSalaryMedGraph();
+      }
+      salaryEditRow.setAttribute('hidden', '');
+    });
+
+    // Define Number of Kids Stepper & Editable Kids' Names
+    let kidsCount = 2;
+    const kidsCountEl = document.getElementById('kids-count');
+    const memberPillsWrap = document.getElementById('member-pills');
+    const editKidsPanel = document.getElementById('edit-kids-panel');
+    const kidsNameInputs = document.getElementById('kids-name-inputs');
+    const epMemberSelect = document.getElementById('ep-member-select');
+    const kidNames = ['Ali', 'Sara', 'Hamza', 'Zoya', 'Bilal'];
+
+    function renderKidPills() {
+      memberPillsWrap.querySelectorAll('.kid-pill').forEach((el) => el.remove());
+      epMemberSelect.querySelectorAll('option[data-kid-opt="true"]').forEach((o) => o.remove());
+
+      for (let i = 0; i < kidsCount; i++) {
+        const name = kidNames[i] || ('Kid ' + (i + 1));
+        const label = name + ' (Kid ' + (i + 1) + ')';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('data-member', 'kid' + (i + 1));
+        btn.setAttribute('aria-selected', 'false');
+        btn.className = 'member-pill kid-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-sm whitespace-nowrap';
+        btn.textContent = label;
+        memberPillsWrap.appendChild(btn);
+
+        const opt = document.createElement('option');
+        opt.value = 'kid' + (i + 1);
+        opt.textContent = label;
+        opt.setAttribute('data-kid-opt', 'true');
+        epMemberSelect.appendChild(opt);
+      }
+
+      document.querySelectorAll('.kid-name-ref').forEach((el) => {
+        const idx = Number(el.getAttribute('data-kid-idx'));
+        if (!Number.isNaN(idx) && kidNames[idx]) {
+          el.textContent = kidNames[idx] + ' (Kid ' + (idx + 1) + ')';
+        }
+      });
+
+      bindMemberFilter();
+    }
+
+    function renderKidNameInputs() {
+      kidsNameInputs.innerHTML = '';
+      for (let i = 0; i < kidsCount; i++) {
+        const label = document.createElement('label');
+        label.className = 'flex flex-col gap-gutter-xs';
+        label.innerHTML = `
+          <span class="font-label text-label-sm text-light-on-surface-variant">Kid ${i + 1} Name</span>
+          <input type="text" data-kid-input="${i}" value="${kidNames[i] || ('Kid ' + (i + 1))}" class="rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-body text-body-md px-gutter-sm py-gutter-xs">
+        `;
+        kidsNameInputs.appendChild(label);
+      }
+    }
+
+    document.getElementById('toggle-edit-kids-btn').addEventListener('click', () => {
+      renderKidNameInputs();
+      editKidsPanel.toggleAttribute('hidden');
+    });
+
+    document.getElementById('close-edit-kids-btn').addEventListener('click', () => {
+      editKidsPanel.setAttribute('hidden', '');
+    });
+
+    document.getElementById('save-kids-names-btn').addEventListener('click', () => {
+      kidsNameInputs.querySelectorAll('input[data-kid-input]').forEach((inp) => {
+        const idx = Number(inp.getAttribute('data-kid-input'));
+        const val = inp.value.trim();
+        if (val) kidNames[idx] = val;
+      });
+      renderKidPills();
+      editKidsPanel.setAttribute('hidden', '');
+    });
+
+    document.getElementById('kids-inc').addEventListener('click', () => {
+      if (kidsCount < 5) {
+        kidsCount++;
+        kidsCountEl.textContent = kidsCount;
+        renderKidPills();
+        if (!editKidsPanel.hasAttribute('hidden')) renderKidNameInputs();
+      }
+    });
+
+    document.getElementById('kids-dec').addEventListener('click', () => {
+      if (kidsCount > 0) {
+        kidsCount--;
+        kidsCountEl.textContent = kidsCount;
+        renderKidPills();
+        if (!editKidsPanel.hasAttribute('hidden')) renderKidNameInputs();
+      }
+    });
+
+    // Member Filter
+    function bindMemberFilter() {
+      const pills = document.querySelectorAll('.member-pill');
+      const items = document.querySelectorAll('.med-item');
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const target = pill.getAttribute('data-member');
+          pills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', active ? 'true' : 'false');
+            if (active) {
+              p.classList.remove('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+              p.classList.add('bg-light-primary', 'text-light-on-primary');
+            } else {
+              p.classList.add('bg-light-surface-container-lowest', 'border', 'border-light-outline-variant', 'text-light-on-surface');
+              p.classList.remove('bg-light-primary', 'text-light-on-primary');
+            }
+          });
+          items.forEach((item) => {
+            const owner = item.getAttribute('data-owner');
+            if (target === 'all' || owner === target) item.removeAttribute('hidden');
+            else item.setAttribute('hidden', '');
+          });
+        });
+      });
+    }
+    bindMemberFilter();
+
+    // Add & Edit Illness Episode (with Editable Event Date)
+    const episodeForm = document.getElementById('episode-form');
+    const epFormHeading = document.getElementById('ep-form-heading');
+    const epTitleInput = document.getElementById('ep-title-input');
+    const epDateInput = document.getElementById('ep-date-input');
+    const epAmountInput = document.getElementById('ep-amount-input');
+    const epCoveredInput = document.getElementById('ep-covered-input');
+    const episodesList = document.getElementById('episodes-list');
+    let activeEpisodeCard = null;
+
+    function formatEpDate(iso) {
+      if (!iso) return '23 Dec 2026';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const m = months[Number(parts[1]) - 1] || 'Dec';
+      return parts[2] + ' ' + m + ' ' + parts[0];
+    }
+
+    function bindEpisodeEditButtons() {
+      document.querySelectorAll('.edit-ep-btn').forEach((btn) => {
+        btn.onclick = () => {
+          activeEpisodeCard = btn.closest('.episode-card');
+          epFormHeading.textContent = 'Edit Illness Episode';
+          epTitleInput.value = activeEpisodeCard.getAttribute('data-ep-title') || '';
+          epMemberSelect.value = activeEpisodeCard.getAttribute('data-owner') || 'self';
+          epDateInput.value = activeEpisodeCard.getAttribute('data-ep-date') || '2026-12-23';
+          epAmountInput.value = activeEpisodeCard.getAttribute('data-ep-amt') || '0';
+          epCoveredInput.value = activeEpisodeCard.getAttribute('data-ep-cov') || '0';
+          episodeForm.removeAttribute('hidden');
+          epDateInput.focus();
+        };
+      });
+    }
+    bindEpisodeEditButtons();
+
+    document.getElementById('add-episode-btn').addEventListener('click', () => {
+      activeEpisodeCard = null;
+      epFormHeading.textContent = 'New Illness Episode';
+      epTitleInput.value = '';
+      epDateInput.value = '2026-12-23';
+      epAmountInput.value = '2500';
+      epCoveredInput.value = '0';
+      episodeForm.toggleAttribute('hidden');
+    });
+
+    document.getElementById('cancel-ep-btn').addEventListener('click', () => {
+      activeEpisodeCard = null;
+      episodeForm.setAttribute('hidden', '');
+    });
+
+    document.getElementById('save-ep-btn').addEventListener('click', () => {
+      const title = epTitleInput.value.trim() || 'Clinic Visit';
+      const owner = epMemberSelect.value;
+      const memberText = epMemberSelect.options[epMemberSelect.selectedIndex].text;
+      const isoDate = epDateInput.value || '2026-12-23';
+      const prettyDate = formatEpDate(isoDate);
+      const amt = Number(epAmountInput.value || 0);
+      const cov = Number(epCoveredInput.value || 0);
+
+      if (activeEpisodeCard) {
+        const oldAmt = Number(activeEpisodeCard.getAttribute('data-ep-amt') || 0);
+        outOfPocketMed += (amt - oldAmt);
+        activeEpisodeCard.setAttribute('data-owner', owner);
+        activeEpisodeCard.setAttribute('data-ep-title', title);
+        activeEpisodeCard.setAttribute('data-ep-date', isoDate);
+        activeEpisodeCard.setAttribute('data-ep-amt', String(amt));
+        activeEpisodeCard.setAttribute('data-ep-cov', String(cov));
+        activeEpisodeCard.querySelector('.ep-title-text').textContent = title + ' · ' + memberText;
+        activeEpisodeCard.querySelector('.ep-amt-text').textContent = 'PKR ' + amt.toLocaleString('en-PK');
+        activeEpisodeCard.querySelector('.ep-date-text').textContent = prettyDate;
+        activeEpisodeCard.querySelector('.ep-meta-text').textContent = 'Sehat Card covered PKR ' + cov.toLocaleString('en-PK');
+      } else {
+        const art = document.createElement('article');
+        art.className = 'med-item episode-card w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs';
+        art.setAttribute('data-owner', owner);
+        art.setAttribute('data-ep-title', title);
+        art.setAttribute('data-ep-date', isoDate);
+        art.setAttribute('data-ep-amt', String(amt));
+        art.setAttribute('data-ep-cov', String(cov));
+        art.innerHTML = `
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <span class="ep-title-text font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${title} · ${memberText}</span>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="ep-amt-text font-title text-title-md text-light-on-surface tabular-nums whitespace-nowrap" dir="ltr" data-design-text-token="title-md">PKR ${amt.toLocaleString('en-PK')}</span>
+              <button type="button" aria-label="Edit ${title} episode" class="edit-ep-btn p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">edit</span>
+              </button>
+            </div>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p class="ep-meta-text font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">
+              1 visit · Sehat Card covered PKR ${cov.toLocaleString('en-PK')}
+            </p>
+            <span class="ep-date-text font-label text-label-sm text-light-primary tabular-nums whitespace-nowrap shrink-0" dir="ltr" data-design-text-token="label-sm">${prettyDate}</span>
+          </div>
+        `;
+        episodesList.prepend(art);
+        outOfPocketMed += amt;
+        bindEpisodeEditButtons();
+      }
+
+      updateSalaryMedGraph();
+      activeEpisodeCard = null;
+      epTitleInput.value = '';
+      episodeForm.setAttribute('hidden', '');
+    });
+
+    // Inline Edit Medical Bill (with Editable Bill Date)
+    const billEditor = document.getElementById('bill-editor');
+    const billTitleInput = document.getElementById('bill-title-input');
+    const billDateInput = document.getElementById('bill-date-input');
+    const billAmountInput = document.getElementById('bill-amount-input');
+    let activeBillRow = null;
+
+    document.querySelectorAll('.edit-bill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeBillRow = btn.closest('li');
+        const currentTitle = activeBillRow.querySelector('.bill-title').textContent.trim();
+        const rawAmt = activeBillRow.querySelector('.bill-amount').textContent.replace(/[^0-9]/g, '');
+        billTitleInput.value = currentTitle;
+        billDateInput.value = activeBillRow.getAttribute('data-bill-date') || '2026-12-18';
+        billAmountInput.value = rawAmt;
+        billEditor.removeAttribute('hidden');
+        billDateInput.focus();
+      });
+    });
+
+    document.getElementById('cancel-bill-btn').addEventListener('click', () => {
+      billEditor.setAttribute('hidden', '');
+      activeBillRow = null;
+    });
+
+    document.getElementById('save-bill-btn').addEventListener('click', () => {
+      if (activeBillRow) {
+        const newTitle = billTitleInput.value.trim();
+        const newIsoDate = billDateInput.value || '2026-12-18';
+        const newAmt = Number(billAmountInput.value || 0);
+        if (newTitle) activeBillRow.querySelector('.bill-title').textContent = newTitle;
+        activeBillRow.setAttribute('data-bill-date', newIsoDate);
+        activeBillRow.querySelector('.bill-date-text').textContent = formatEpDate(newIsoDate);
+        activeBillRow.querySelector('.bill-amount').textContent = '-PKR ' + newAmt.toLocaleString('en-PK');
+      }
+      billEditor.setAttribute('hidden', '');
+      activeBillRow = null;
+    });
+
+    // CSV / PDF Report Confirmation
+    const exportStatus = document.getElementById('export-status');
+    document.querySelectorAll('.export-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fmt = btn.getAttribute('data-export');
+        exportStatus.textContent = 'Prepared KharchaPK_Medical_Dec2026.' + fmt.toLowerCase() + ' (' + kidsCount + ' kids, Self & Wife)';
+        exportStatus.removeAttribute('hidden');
+      });
+    });
+
+    // Household vs Personal Toggle
+    const scopeBtn = document.getElementById('scope-toggle-btn');
+    const scopeLabel = document.getElementById('scope-label');
+    let isHousehold = true;
+    scopeBtn.addEventListener('click', () => {
+      isHousehold = !isHousehold;
+      scopeLabel.textContent = isHousehold ? 'Household' : 'Personal';
+    });
+
+    // English (LTR) / Urdu (RTL) Toggle
+    const langBtn = document.getElementById('lang-toggle-btn');
+    const i18nMap = {
+      en: {
+        'health-title': 'Out-of-Pocket Medical',
+        'export-label': 'Medical Report',
+        'salary-vs-med': 'Salary vs. Medical',
+        'family-title': 'Family Members',
+        'edit-names': 'Names',
+        'edit-kids-title': "Edit Kids' Names",
+        'episodes-title': 'Illness Episodes',
+        'bills-title': 'Medical Bills'
+      },
+      ur: {
+        'health-title': 'میڈیکل اخراجات',
+        'export-label': 'میڈیکل رپورٹ',
+        'salary-vs-med': 'تنخواہ بمقابلہ میڈیکل',
+        'family-title': 'خاندان کے افراد',
+        'edit-names': 'نام تبدیل',
+        'edit-kids-title': 'بچوں کے نام تبدیل کریں',
+        'episodes-title': 'بیماری کا ریکارڈ',
+        'bills-title': 'میڈیکل بلز'
+      }
+    };
+
+    let currentLang = 'en';
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ur' : 'en';
+      document.documentElement.setAttribute('dir', currentLang === 'ur' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', currentLang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (i18nMap[currentLang][key]) {
+          el.textContent = i18nMap[currentLang][key];
+        }
+      });
+    });
+  </script>
+
+
+
+</body></html>

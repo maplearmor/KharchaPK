@@ -1,0 +1,287 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Regular.ttf") format("truetype");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Nastaliq Urdu";
+  src: url("/fonts/NotoNastaliqUrdu-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-headline: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", system-ui, sans-serif;
+  --font-mono: "Reddit Mono", ui-monospace, monospace;
+
+  --color-accent: #c59b27;
+  --color-success: #046a38;
+  --color-warning: #b38b14;
+
+  --color-primary: var(--md-primary);
+  --color-on-primary: var(--md-on-primary);
+  --color-primary-container: var(--md-primary-container);
+  --color-on-primary-container: var(--md-on-primary-container);
+  --color-secondary: var(--md-secondary);
+  --color-on-secondary: var(--md-on-secondary);
+  --color-secondary-container: var(--md-secondary-container);
+  --color-on-secondary-container: var(--md-on-secondary-container);
+  --color-tertiary: var(--md-tertiary);
+  --color-on-tertiary: var(--md-on-tertiary);
+  --color-tertiary-container: var(--md-tertiary-container);
+  --color-on-tertiary-container: var(--md-on-tertiary-container);
+  --color-error: var(--md-error);
+  --color-on-error: var(--md-on-error);
+  --color-error-container: var(--md-error-container);
+  --color-on-error-container: var(--md-on-error-container);
+
+  --color-surface: var(--md-surface);
+  --color-surface-dim: var(--md-surface-dim);
+  --color-surface-lowest: var(--md-surface-lowest);
+  --color-surface-low: var(--md-surface-low);
+  --color-surface-container: var(--md-surface-container);
+  --color-surface-high: var(--md-surface-high);
+  --color-surface-highest: var(--md-surface-highest);
+  --color-on-surface: var(--md-on-surface);
+  --color-on-surface-variant: var(--md-on-surface-variant);
+  --color-outline: var(--md-outline);
+  --color-outline-variant: var(--md-outline-variant);
+}
+
+:root {
+  --md-primary: #004f28;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #046a38;
+  --md-on-primary-container: #90e7a8;
+  --md-secondary: #46664d;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #c5e9ca;
+  --md-on-secondary-container: #183622;
+  --color-gold-soft: #c59b27;
+  --md-tertiary: #745800;
+  --md-on-tertiary: #ffffff;
+  --md-tertiary-container: #f8e8b8;
+  --md-on-tertiary-container: #574100;
+  --md-error: #ba1a1a;
+  --md-on-error: #ffffff;
+  --md-error-container: #ffdad6;
+  --md-on-error-container: #93000a;
+
+  --md-surface: #f6fbf3;
+  --md-surface-dim: #d7dbd4;
+  --md-surface-lowest: #ffffff;
+  --md-surface-low: #f1f5ed;
+  --md-surface-container: #ebefe8;
+  --md-surface-high: #e5e9e2;
+  --md-surface-highest: #dfe4dc;
+  --md-on-surface: #181d18;
+  --md-on-surface-variant: #3f4940;
+  --md-outline: #6f7a6f;
+  --md-outline-variant: #cdd7cd;
+}
+
+.dark {
+  --md-primary: #83d99b;
+  --md-on-primary: #00391b;
+  --md-primary-container: #046a38;
+  --md-on-primary-container: #90e7a8;
+  --md-secondary: #accfb2;
+  --md-on-secondary: #183622;
+  --md-secondary-container: #24402c;
+  --md-on-secondary-container: #c5e9ca;
+  --md-tertiary: #eec14b;
+  --md-on-tertiary: #3e2e00;
+  --md-tertiary-container: #4d3a00;
+  --md-on-tertiary-container: #fecf58;
+  --md-error: #ffb4ab;
+  --md-on-error: #690005;
+  --md-error-container: #93000a;
+  --md-on-error-container: #ffdad6;
+
+  --md-surface: #101510;
+  --md-surface-dim: #0b0f0b;
+  --md-surface-lowest: #161c16;
+  --md-surface-low: #1b221b;
+  --md-surface-container: #202820;
+  --md-surface-high: #262f26;
+  --md-surface-highest: #2e382e;
+  --md-on-surface: #e3e8e0;
+  --md-on-surface-variant: #b8c4b8;
+  --md-outline: #899489;
+  --md-outline-variant: #344035;
+}
+
+@layer base {
+  html {
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ─── Urdu (RTL) — Offline Noto Nastaliq Urdu Typography ─── */
+  [dir="rtl"] body {
+    font-family: "Noto Nastaliq Urdu", "Inter", system-ui, sans-serif;
+    line-height: 2.05;
+  }
+
+  [dir="rtl"] .font-display,
+  [dir="rtl"] .font-headline,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4 {
+    font-family: "Noto Nastaliq Urdu", "Plus Jakarta Sans", system-ui, sans-serif;
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  [dir="rtl"] p,
+  [dir="rtl"] li,
+  [dir="rtl"] label {
+    line-height: 2.0;
+  }
+
+  [dir="rtl"] button,
+  [dir="rtl"] [role="tab"],
+  [dir="rtl"] a {
+    line-height: 1.9;
+  }
+
+  [dir="rtl"] input,
+  [dir="rtl"] select,
+  [dir="rtl"] textarea {
+    line-height: 1.9;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  /* Prevent clipping of tall Nastaliq ascenders/descenders/dots in single-line labels */
+  [dir="rtl"] .truncate {
+    padding-top: 0.14em;
+    padding-bottom: 0.18em;
+    line-height: 1.85;
+  }
+
+  [dir="rtl"] nav button span.whitespace-nowrap {
+    line-height: 1.75;
+    padding-top: 0.1em;
+    padding-bottom: 0.1em;
+  }
+
+  /* Isolate LTR content (PKR amounts, account IDs, English bank names, numbers, dates) */
+  [dir="rtl"] [dir="ltr"],
+  [dir="rtl"] input[type="number"],
+  [dir="rtl"] input[type="date"],
+  [dir="rtl"] input[type="tel"],
+  [dir="rtl"] .ltr-num,
+  [dir="rtl"] .font-mono,
+  [dir="rtl"] code,
+  [dir="rtl"] pre {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    unicode-bidi: isolate;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+
+  [dir="rtl"] .font-mono,
+  [dir="rtl"] code,
+  [dir="rtl"] pre {
+    font-family: "Reddit Mono", ui-monospace, monospace;
+  }
+
+  [dir="rtl"] svg text {
+    font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+    direction: ltr;
+  }
+
+  /* Opt-in Urdu class for preview comparisons inside LTR or RTL */
+  .font-urdu {
+    font-family: "Noto Nastaliq Urdu", system-ui, sans-serif;
+    line-height: 2.05;
+    letter-spacing: 0;
+  }
+
+  .font-urdu-heading {
+    font-family: "Noto Nastaliq Urdu", system-ui, sans-serif;
+    line-height: 1.85;
+    letter-spacing: 0;
+  }
+
+  .bidi-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    line-height: 1.4;
+  }
+
+  button,
+  [role="button"],
+  a {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-soft {
+  box-shadow: 0 1px 2px rgba(0, 79, 40, 0.04), 0 8px 24px -12px rgba(24, 29, 24, 0.08);
+}
+
+.dark .shadow-soft {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth print output for PDF export */
+@media print {
+  aside,
+  nav,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

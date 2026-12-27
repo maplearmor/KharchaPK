@@ -1,0 +1,6 @@
+{
+  "name": "KharchaPK",
+  "description": "Offline-first Pakistani family finance app with provincial utility mapping, dual Hijri-Gregorian calendar, Committee (BC) pools, medical & Sehat Card tracking, vehicle fuel mileage, Zakat/Sadaqah, Udhaar ledger, and Urdu RTL support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
