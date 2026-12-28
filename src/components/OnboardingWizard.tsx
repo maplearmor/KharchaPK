@@ -158,19 +158,26 @@ export const OnboardingWizard: React.FC<OnboardingWizardProps> = ({ open, onClos
         {/* Header */}
         <div className="px-5 py-4 bg-surface-lowest border-b border-outline-variant flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2 className="font-headline font-bold text-lg text-on-surface leading-tight">
-                {isUr ? 'نیا پروفائل سیٹ اپ' : 'Create New Profile'}
-              </h2>
-              <p className="text-xs text-primary font-medium">
-                {completed
-                  ? isUr
-                    ? 'سیٹ اپ مکمل · اخراجات PKR 0 سے شروع ہیں'
-                    : 'Setup Complete · Expenses & Balances Start at PKR 0'
-                  : isUr
-                    ? `مرحلہ ${step} از 7 · ${stepTitles[step - 1]}`
-                    : `Step ${step} of 7 · ${stepTitles[step - 1]}`}
-              </p>
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src="/icon.svg"
+                alt="KharchaPK logo"
+                className="w-10 h-10 rounded-xl shrink-0 shadow-sm object-cover"
+              />
+              <div className="min-w-0">
+                <h2 className="font-headline font-bold text-lg text-on-surface leading-tight truncate">
+                  {isUr ? 'نیا پروفائل سیٹ اپ' : 'Create New Profile'}
+                </h2>
+                <p className="text-xs text-primary font-medium truncate">
+                  {completed
+                    ? isUr
+                      ? 'سیٹ اپ مکمل · اخراجات PKR 0 سے شروع ہیں'
+                      : 'Setup Complete · Expenses & Balances Start at PKR 0'
+                    : isUr
+                      ? `مرحلہ ${step} از 7 · ${stepTitles[step - 1]}`
+                      : `Step ${step} of 7 · ${stepTitles[step - 1]}`}
+                </p>
+              </div>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-xs font-mono text-on-surface-variant tabular-nums">{pct}%</span>

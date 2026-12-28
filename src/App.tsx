@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Banknote,
   Calendar,
@@ -47,6 +47,8 @@ import { SettingsView } from './views/SettingsView';
 import { UrduTypographyView } from './views/UrduTypographyView';
 import { TransactionModal } from './components/TransactionModal';
 import { OnboardingWizard } from './components/OnboardingWizard';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 interface NavItem {
   id: NavRoute;
@@ -76,6 +78,7 @@ const ALL_NAV_ITEMS: NavItem[] = [
 ];
 
 const MOBILE_BOTTOM_TABS: NavRoute[] = ['dashboard', 'calendar', 'savings', 'medical', 'settings'];
+const VALID_ROUTES = new Set<NavRoute>(ALL_NAV_ITEMS.map((i) => i.id));
 
 function AppShell() {
   const { state, t, updateSettings, toast } = useStore();
@@ -83,7 +86,11 @@ function AppShell() {
   const prov = PROVINCIAL_MATRIX[settings.provinceCode];
   const todayHijri = formatHijriShort(new Date());
 
-  const [route, setRoute] = useState<NavRoute>('dashboard');
+  const [route, setRoute] = useState<NavRoute>(() => {
+    if (typeof window === 'undefined') return 'dashboard';
+    const hash = window.location.hash.replace(/^#/, '') as NavRoute;
+    return VALID_ROUTES.has(hash) ? hash : 'dashboard';
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [txModalOpen, setTxModalOpen] = useState(false);
@@ -91,6 +98,49 @@ function AppShell() {
   const [initialTxType, setInitialTxType] = useState<TransactionType>('expense');
 
   const [wizardOpen, setWizardOpen] = useState(false);
+
+  const overlayStateRef = useRef({ mobileMenuOpen, txModalOpen, wizardOpen, route });
+  overlayStateRef.current = { mobileMenuOpen, txModalOpen, wizardOpen, route };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!window.history.state || !window.history.state.kharchaPk) {
+      window.history.replaceState({ kharchaPk: true, route }, '', route === 'dashboard' ? window.location.pathname : `#${route}`);
+    }
+
+    const handlePopState = (event: PopStateEvent) => {
+      const current = overlayStateRef.current;
+      // Close active overlays cleanly before navigating back on Android.
+      if (current.wizardOpen) {
+        setWizardOpen(false);
+        window.history.pushState({ kharchaPk: true, route: current.route }, '', current.route === 'dashboard' ? window.location.pathname : `#${current.route}`);
+        return;
+      }
+      if (current.txModalOpen) {
+        setTxModalOpen(false);
+        setEditingTx(undefined);
+        window.history.pushState({ kharchaPk: true, route: current.route }, '', current.route === 'dashboard' ? window.location.pathname : `#${current.route}`);
+        return;
+      }
+      if (current.mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        window.history.pushState({ kharchaPk: true, route: current.route }, '', current.route === 'dashboard' ? window.location.pathname : `#${current.route}`);
+        return;
+      }
+
+      const targetRoute = event.state?.route as NavRoute | undefined;
+      if (targetRoute && VALID_ROUTES.has(targetRoute)) {
+        setRoute(targetRoute);
+      } else if (current.route !== 'dashboard') {
+        setRoute('dashboard');
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const activeNav = ALL_NAV_ITEMS.find((i) => i.id === route) || ALL_NAV_ITEMS[0];
 
@@ -107,15 +157,24 @@ function AppShell() {
   };
 
   const navigate = (next: NavRoute) => {
-    setRoute(next);
     setMobileMenuOpen(false);
+    if (next !== route) {
+      window.history.pushState(
+        { kharchaPk: true, route: next },
+        '',
+        next === 'dashboard' ? window.location.pathname : `#${next}`
+      );
+      setRoute(next);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const renderBrandMark = () => (
-    <div className="w-9 h-9 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
-      <Wallet className="w-5 h-5" />
-    </div>
+    <img
+      src="/icon.svg"
+      alt="KharchaPK logo"
+      className="w-9 h-9 rounded-xl shrink-0 shadow-sm object-cover"
+    />
   );
 
   return (
@@ -158,7 +217,8 @@ function AppShell() {
           })}
         </nav>
 
-        <div className="p-4 border-t border-outline-variant space-y-2.5">
+        <div className="p-4 border-t border-outline-variant space-y-2">
+          <PWAInstallButton variant="sidebar" />
           <button
             type="button"
             onClick={() => setWizardOpen(true)}
@@ -167,7 +227,7 @@ function AppShell() {
             <Sparkles className="w-3.5 h-3.5 text-primary shrink-0" />
             {t('createNewProfile')}
           </button>
-          <div className="text-[11px] text-on-surface-variant text-center">
+          <div className="text-[11px] text-on-surface-variant text-center pt-0.5">
             {settings.householdName}
           </div>
         </div>
@@ -223,7 +283,8 @@ function AppShell() {
                 );
               })}
             </nav>
-            <div className="p-3 border-t border-outline-variant">
+            <div className="p-3 border-t border-outline-variant space-y-2">
+              <PWAInstallButton variant="sidebar" />
               <button
                 type="button"
                 onClick={() => {
@@ -243,8 +304,9 @@ function AppShell() {
       {/* Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Sticky Header */}
-        <header className="sticky top-0 z-20 bg-surface-lowest/90 backdrop-blur-md border-b border-outline-variant/80 pt-[env(safe-area-inset-top)] px-4 sm:px-6 lg:px-8">
-          <div className="h-14 flex items-center justify-between gap-2">
+        <header className="sticky top-0 z-20 bg-surface-lowest/90 backdrop-blur-md border-b border-outline-variant/80 pt-[env(safe-area-inset-top)]">
+          <OfflineIndicator />
+          <div className="h-14 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"

@@ -627,13 +627,13 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <p className="text-xs text-on-surface-variant mt-1">{t('monthlyExpensesSub')}</p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 w-full">
             {/* Scope Toggle: All Expenses vs Bills Only */}
-            <div className="inline-flex p-1 rounded-full bg-surface-container shrink-0">
+            <div className="flex-1 sm:flex-none inline-flex p-1 rounded-full bg-surface-container">
               <button
                 type="button"
                 onClick={() => setExpScope('all')}
-                className={`px-3 min-h-[34px] rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`flex-1 sm:flex-none px-3.5 min-h-[36px] rounded-full text-xs font-semibold transition-all whitespace-nowrap text-center ${
                   expScope === 'all'
                     ? 'bg-surface-lowest text-primary shadow-sm'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -644,7 +644,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => setExpScope('bills')}
-                className={`px-3 min-h-[34px] rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`flex-1 sm:flex-none px-3.5 min-h-[36px] rounded-full text-xs font-semibold transition-all whitespace-nowrap text-center ${
                   expScope === 'bills'
                     ? 'bg-surface-lowest text-primary shadow-sm'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -655,11 +655,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Mode Toggle: Monthly vs Compare Years */}
-            <div className="inline-flex p-1 rounded-full bg-surface-container shrink-0">
+            <div className="flex-1 sm:flex-none inline-flex p-1 rounded-full bg-surface-container">
               <button
                 type="button"
                 onClick={() => setExpChartMode('monthly')}
-                className={`px-3 min-h-[34px] rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`flex-1 sm:flex-none px-3.5 min-h-[36px] rounded-full text-xs font-semibold transition-all whitespace-nowrap text-center ${
                   expChartMode === 'monthly'
                     ? 'bg-surface-lowest text-primary shadow-sm'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -670,7 +670,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               <button
                 type="button"
                 onClick={() => setExpChartMode('compare')}
-                className={`inline-flex items-center gap-1 px-3 min-h-[34px] rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                className={`flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[36px] rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
                   expChartMode === 'compare'
                     ? 'bg-surface-lowest text-primary shadow-sm'
                     : 'text-on-surface-variant hover:text-on-surface'
@@ -682,12 +682,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             </div>
 
             {/* Year Selector(s) */}
-            <div className="inline-flex items-center gap-1.5 shrink-0" dir="ltr">
+            <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-end gap-2 shrink-0" dir="ltr">
               <select
                 aria-label="Primary year"
                 value={yearA}
                 onChange={(e) => setYearA(Number(e.target.value))}
-                className="min-h-[38px] px-3 rounded-full bg-surface-container border border-transparent text-xs font-semibold text-on-surface focus:border-primary focus:outline-none tabular-nums"
+                className="flex-1 sm:flex-none min-h-[40px] px-4 rounded-full bg-surface-container border border-transparent text-xs font-semibold text-on-surface focus:border-primary focus:outline-none tabular-nums"
               >
                 {availableYears.map((y) => (
                   <option key={y} value={y}>
@@ -697,12 +697,12 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               </select>
               {expChartMode === 'compare' && (
                 <>
-                  <span className="text-xs text-on-surface-variant font-medium">{t('vsLabel')}</span>
+                  <span className="text-xs text-on-surface-variant font-medium shrink-0">{t('vsLabel')}</span>
                   <select
                     aria-label="Comparison year"
                     value={yearB}
                     onChange={(e) => setYearB(Number(e.target.value))}
-                    className="min-h-[38px] px-3 rounded-full bg-surface-container border border-transparent text-xs font-semibold text-on-surface focus:border-primary focus:outline-none tabular-nums"
+                    className="flex-1 sm:flex-none min-h-[40px] px-4 rounded-full bg-surface-container border border-transparent text-xs font-semibold text-on-surface focus:border-primary focus:outline-none tabular-nums"
                   >
                     {availableYears.map((y) => (
                       <option key={y} value={y}>

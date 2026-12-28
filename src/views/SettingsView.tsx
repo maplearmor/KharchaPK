@@ -21,6 +21,7 @@ import { useStore } from '../context/StoreContext';
 import { PROVINCE_LIST, PROVINCIAL_MATRIX } from '../data/provinces';
 import { NavRoute } from '../types/kharcha';
 import { downloadTextFile, formatPkr, toCsv, todayIso } from '../utils/hijri';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 
 interface SettingsViewProps {
   onOpenWizard: () => void;
@@ -255,6 +256,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenWizard, onNavi
             <span className="text-sm font-medium text-on-surface truncate">{t('navZakatFull')}</span>
           </button>
         </div>
+      </section>
+
+      {/* Install App (Android & iPhone PWA) */}
+      <section className="bg-surface-lowest border border-outline-variant rounded-2xl p-5">
+        <PWAInstallButton variant="card" />
       </section>
 
       {/* Main 2-col Preferences Grid */}
